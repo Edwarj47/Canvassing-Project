@@ -1,0 +1,13 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// Phase 1 will add the COP MVP models:
+// users, cases, case_assignments, canvass_areas, addresses,
+// map_items, notes, and audit_logs.

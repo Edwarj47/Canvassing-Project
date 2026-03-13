@@ -1,0 +1,119 @@
+Build an MVP web application called COP (Canvassing Officer Portal) for police canvassing workflows.
+
+Primary goal:
+Deliver a local-first MVP suitable for client demo by Sunday.
+
+Tech stack:
+- Next.js latest with App Router
+- TypeScript
+- Tailwind CSS
+- Prisma ORM
+- PostgreSQL with PostGIS via Docker Compose
+- Azure Maps Web SDK for map display, address search, and drawing tools
+
+Architecture:
+- Single monolithic Next.js app for MVP
+- API routes / route handlers inside Next.js
+- Local session-based auth for MVP
+- Role-based route protection
+- Audit logging hooks
+- Clean code structure prepared for future Microsoft Entra integration
+
+Frontend architecture and styling conventions:
+- Use Tailwind CSS as the primary styling system
+- Keep app/globals.css minimal and limited to Tailwind imports, CSS variables, and base element styles only
+- Do not place large page-specific or component-specific styles in globals.css
+- Centralize theme tokens in tailwind.config.ts, including colors, border radius, shadows, spacing intent, and status colors
+- Create a reusable UI component layer under components/ui for Button, Input, Select, Textarea, Badge, Card, Table, Dialog, Tabs, and Sheet/Drawer
+- Create shared layout components under components/layout for AppShell, SidebarNav, TopHeader, PageHeader, and ContentContainer
+- Create feature-scoped components under components/features/admin, components/features/officer, and components/features/map
+- Use a cn() utility for className composition
+- Prefer class-variance-authority (CVA) for reusable component variants such as button styles, status badges, panels, and pills
+- Use route groups and nested layouts to separate public, admin, and officer experiences cleanly
+- Keep styling professional, restrained, consistent, and easy to re-theme later
+
+Design system expectations:
+- Professional law-enforcement-adjacent SaaS feel
+- Clean, modern, low-noise interface
+- Desktop-first, tablet-friendly
+- Strong visual hierarchy
+- Neutral light surfaces with dark text by default
+- Consistent card, table, badge, and panel patterns across the app
+- Use semantic status styling for contacted, no answer, refused, lead, and camera present
+- Avoid hardcoding random hex values throughout components; use theme tokens instead
+
+Core workflows:
+1. Admin portal
+   - create officer accounts
+   - assign roles
+   - create cases
+   - assign officers to cases
+
+2. Officer portal
+   - log in
+   - view assigned cases
+   - search by case number or address
+   - open case map
+   - draw/edit canvass polygons
+   - add cone/pin markers
+   - add notes to addresses and markers
+   - mark statuses such as contacted, no answer, refused, lead, camera present
+
+Data model:
+- users
+- cases
+- case_assignments
+- canvass_areas
+- addresses
+- map_items
+- notes
+- audit_logs
+
+Implementation notes:
+- for MVP, geometry can be stored as GeoJSON in JSON fields
+- structure code so geometry can later move to PostGIS columns
+- seed realistic demo data
+- keep UX professional, simple, and map-centric
+- desktop first, tablet friendly
+- prioritize a clean, consistent, demo-ready UI and reliable end-to-end workflows over overengineering
+
+Deliverables:
+- full repo scaffold
+- Prisma schema
+- docker-compose.yml
+- seed script
+- admin portal pages
+- officer portal pages
+- Azure Maps integration
+- middleware route protection
+- audit logging
+- README with setup and demo script
+- tailwind.config.ts with centralized theme tokens
+- minimal globals.css
+- reusable UI primitives
+- shared layout shell components
+- route-group layouts for public, admin, and officer areas
+- utility helpers such as cn()
+
+Code quality constraints:
+- Keep components small and composable
+- Avoid duplicated layout markup across pages
+- Prefer server components where appropriate, but use client components where required for maps and interactivity
+- Keep map-related code isolated from general admin UI code
+- Do not create oversized page files with all logic inline
+- Extract reusable form sections and panel components when repeated
+
+Work in phases and stop after each phase with a summary of:
+- files created
+- features completed
+- commands to run
+- what to test next
+
+Phases:
+Phase 0: scaffold and infrastructure
+Phase 1: schema and CRUD foundation
+Phase 2: admin portal
+Phase 3: officer portal
+Phase 4: Azure Maps integration
+Phase 5: auth guards and audit logging
+Phase 6: demo polish

@@ -1,0 +1,14 @@
+.next
+node_modules
+.env
+.env.local
+.vercel
+coverage
+dist
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+prisma/dev.db
+public/uploads
+

@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 97%;
+    --foreground: 220 26% 15%;
+    --surface: 0 0% 100%;
+    --surface-subtle: 210 22% 94%;
+    --surface-strong: 216 28% 91%;
+    --border: 214 24% 86%;
+    --ring: 210 72% 42%;
+    --brand: 213 71% 24%;
+    --brand-foreground: 210 40% 98%;
+    --brand-muted: 212 43% 92%;
+    --accent: 34 89% 54%;
+    --accent-foreground: 220 26% 15%;
+    --status-contacted: 146 49% 36%;
+    --status-no-answer: 38 92% 48%;
+    --status-refused: 0 70% 51%;
+    --status-lead: 219 71% 49%;
+    --status-camera-present: 271 52% 52%;
+    --radius: 18px;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground;
+  }
+
+  a {
+    @apply transition-colors;
+  }
+}
+
